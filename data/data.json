@@ -1,0 +1,32 @@
+{
+    "leave": {
+      "apply": [
+        "Login to HR portal",
+        "Go to Leave section",
+        "Select leave type",
+        "Submit request"
+      ],
+      "types": ["Casual Leave", "Sick Leave"]
+    },
+    "payroll": {
+      "salary_date": "Last working day of month",
+      "tax": "Based on income slab"
+    },
+    "job_creation": {
+      "steps": [
+        "Create job requisition",
+        "Submit for approval"
+      ]
+    },
+
+    
+     "workforce": {
+        "update_employee": [
+          "Go to employee portal",
+          "Edit profile details",
+          "Submit changes"
+        ],
+        "management": "Workforce management includes tracking employee data, attendance, and performance."
+      }
+    
+  }
