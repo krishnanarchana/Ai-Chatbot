@@ -22,6 +22,10 @@ def chat(req: ChatRequest):
 
     context = DATA.get(intent)
 
+
+    if context is None:
+      context = "No specific HR data found."
+
     answer = generate_response(query, context)
 
     return {
