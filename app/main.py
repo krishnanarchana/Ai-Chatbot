@@ -23,31 +23,17 @@ def chat(req: ChatRequest):
     
     history = get_memory(session_id)
 
-    intent = classify_intent(query, history)
-
-    context = DATA.get(intent)
-
-
-    if context is None:
-      context = "No specific HR data found."
-
     answer = generate_response(
         query=query,
-        context=context,
+        context= None,
         history=history
     )
 
     
-    save_memory(
-        session_id=session_id,
-        user_message=query,
-        bot_response=answer
-    )
-    
+    save_memory(session_id, query, answer)
+
     return {
-        "intent": intent,
+        "session_id": session_id,
         "answer": answer,
-        "previous_memory": history,
-        "updated_memory": get_memory(session_id),
-        "context": context
+        "memory": get_memory(session_id)
     }

@@ -1,3 +1,5 @@
+#from services.rag.retriever import get_relevant_context
+from  services.rag.retriever import get_relevant_context
 from .llm import call_llm
 from .context_formatter import format_context
 
@@ -23,10 +25,14 @@ def format_history(history):
 
 
 def generate_response(query: str, context, history=[]):
+    
+    retrieved_context = get_relevant_context(query)
 
     history_text = format_history(history)
 
-    formatted_context = format_context(context)
+    formatted_context = format_context(retrieved_context)
+
+    
 
     prompt = f"""
              You are a professional HR assistant.
