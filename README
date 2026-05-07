@@ -1,6 +1,6 @@
 AI HR Chatbot
 
-A FastAPI-based AI chatbot for HR queries with memory and LLaMA integration
+A FastAPI-based AI chatbot for HR queries with memory ,LLaMA integration and a simple Retrieval-Augmented Generation (RAG) pipeline.
 
 
 Features
@@ -10,42 +10,73 @@ Features
   * LLaMA (Ollama) for responses
   * Context-aware replies
   * FastAPI + Swagger testing
+  * Semantic search using embeddings (RAG)
 
 
-How it works
+Architecture
 
-   * User sends a message
-   * Intent is detected (rules + LLM)
-   * Memory is stored per session
-   * LLaMA generates response using context + history
+      The system follows a hybrid AI pipeline:
+               User Query
+                   ↓
+           Session Memory (chat history)
+                   ↓
+        RAG Retrieval (FAISS vector search)
+                   ↓
+            Context Injection
+                   ↓
+           Prompt Engineering Layer
+                   ↓
+        LLM (Llama 3 via Ollama)
+                   ↓
+            Final Response
+      
 
-API
- Chat
-    POST /chat  
-    {
-        "message": "I want leave tomorrow",
-        "session_id": "user1"
-     }
-  Response
-    {
-  "intent": "leave",
-  "answer": "...",
-  "memory_id": []
-    }
+Components: 
+  Memory Layer
+          Stores session-based chat history
+          Enables multi-turn conversations
+  RAG Layer
+        Converts HR data into embeddings
+        Uses FAISS for semantic search
+  Retrieves top-k relevant HR knowledge chunks
+        LLM Layer
+        Generates final response using retrieved context + memory
 
 
-Run Project
+This project uses AI in the following ways:
 
-   uvicorn app.main:app --reload
+             1. Intent Understanding (Legacy + optional)
+                Rule-based classification
+                LLM-based fallback classification
+             2. Retrieval-Augmented Generation (RAG)
+                Converts HR policy data into embeddings
+                Retrieves relevant context using semantic similarity
+             3. Response Generation
+                LLM generates answers using:
+                Retrieved HR knowledge
+                Conversation history
+                System prompt constraints
+             4. Memory Handling
+                Session-based memory stores conversation history
+                Improves multi-turn contextual responses
 
-   Start LLaMA:
 
-   ollama run llama3
+Assumptions
+  HR data is small and stored in data.json
+  Single LLM instance (Llama 3 via Ollama)
+  No authentication system implemented
+  Memory is in-memory (not persistent database)
+  FAISS index is rebuilt on startup
+  System assumes English language queries
+  Designed for prototype / learning / demo purposes (not production scale)
 
 
 Tech Stack
 
-    * FastAPI
-    * Python
-    * LLaMA (Ollama)
-    * Python dictionary system
+    Backend: FastAPI
+     LLM: Llama 3 (via Ollama)
+     RAG: SentenceTransformers + FAISS
+     Embeddings Model: all-MiniLM-L6-v2
+     Vector Search: FAISS (in-memory index)
+     Language: Python 3.10+
+     Frontend (optional): HTML 
