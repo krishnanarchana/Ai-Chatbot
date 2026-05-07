@@ -1,0 +1,19 @@
+# FastAPI backend
+fastapi
+uvicorn
+
+# HTTP requests for Ollama API
+requests
+
+# RAG / Embeddings
+sentence-transformers
+transformers
+
+# Vector similarity search
+faiss-cpu
+
+# ML dependencies
+torch
+numpy
+scikit-learn
+pillow
