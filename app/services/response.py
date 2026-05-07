@@ -1,27 +1,64 @@
 from .llm import call_llm
+from .context_formatter import format_context
 
 
-def generate_response(query: str, context):
+def format_history(history):
+
+    if not history:
+        return "No previous conversation."
+
+    conversation = []
+
+    for item in history[-5:]:
+
+        conversation.append(
+            f"User: {item['user']}"
+        )
+
+        conversation.append(
+            f"Assistant: {item['assistant']}"
+        )
+
+    return "\n".join(conversation)
+
+
+def generate_response(query: str, context, history=[]):
+
+    history_text = format_history(history)
+
+    formatted_context = format_context(context)
+
     prompt = f"""
-     You are an HR assistant.
+             You are a professional HR assistant.
 
-     Only answer HR-related questions:
-          - Leave
-          - Payroll
-          - Job creation
-          - Workforce management
+             You ONLY answer questions related to:
+                   - Leave management
+                   - Payroll
+                   - Job creation
+                   - Workforce management
 
-    User question:
-       {query}
+             Rules:
+                  1. Use the HR context provided.
+                  2. Use previous conversation when relevant.
+                  3. If the question is unrelated to HR,
+                     respond ONLY with:
+                  "I'm sorry, I can only help with HR-related queries."
 
-    Context:
-       {context}
+            4. Keep answers:
+                   - short
+                   - professional
+                   - accurate
 
-    If the question is NOT related to HR, respond with:
-    "I'm sorry, I can only help with HR-related queries."
+            Previous Conversation:
+              {history_text}
 
-    Keep the answer short and professional.
-    """
-    
+            HR Context:
+              {formatted_context}
+
+            Current User Question:
+              {query}
+
+         HR Assistant Response:
+      """
 
     return call_llm(prompt)

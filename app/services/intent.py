@@ -30,31 +30,60 @@ def rule_based_intent(query: str):
 
    return None
 
-def llm_intent(query: str):
+def extract_context_from_history(history):
+
+    if not history:
+        return ""
+
+    recent_messages = []
+
+    for item in history[-3:]:
+
+        recent_messages.append(item["user"])
+
+    return " ".join(recent_messages)
+
+
+def llm_intent(query: str, history_context=""):
+
     prompt = f"""
-    Classify the query into one of:
-    leave, payroll, job_creation, workforce, unknown
+          You are an HR intent classifier.
 
-    Query: {query}
+          Possible intents:
+                - leave
+                - payroll
+                - job_creation
+                - workforce
+                - unknown
 
-    Return ONLY one word.
-    """
+          Previous Conversation:
+                {history_context}
+
+          Current Query:
+                {query}
+
+          Return ONLY one word.
+        """
 
     result = call_llm(prompt)
+
     return result.strip().lower()
 
-def classify_intent(query: str):
-  
-   if is_non_hr_query(query):
-       return "unknown"
-   intent = rule_based_intent(query)
+def classify_intent(query: str, history=[]):
 
+    if is_non_hr_query(query):
+        return "unknown"
 
-   if intent:
-       return intent
+    
+    intent = rule_based_intent(query)
 
+    if intent:
+        return intent
 
-   return llm_intent(query)
+    
+    history_context = extract_context_from_history(history)
+
+    return llm_intent(query, history_context)
 
 
 

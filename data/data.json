@@ -1,32 +1,47 @@
 {
-    "leave": {
-      "apply": [
-        "Login to HR portal",
-        "Go to Leave section",
-        "Select leave type",
-        "Submit request"
-      ],
-      "types": ["Casual Leave", "Sick Leave"]
-    },
-    "payroll": {
-      "salary_date": "Last working day of month",
-      "tax": "Based on income slab"
-    },
-    "job_creation": {
-      "steps": [
-        "Create job requisition",
-        "Submit for approval"
-      ]
-    },
+  "leave": {
+    "description": "Leave management process and leave policies.",
 
-    
-     "workforce": {
-        "update_employee": [
-          "Go to employee portal",
-          "Edit profile details",
-          "Submit changes"
-        ],
-        "management": "Workforce management includes tracking employee data, attendance, and performance."
-      }
-    
+    "apply_steps": [
+      "Login to HR portal",
+      "Go to Leave section",
+      "Select leave type",
+      "Submit request"
+    ],
+
+    "leave_types": [
+      "Casual Leave",
+      "Sick Leave"
+    ]
+  },
+
+  "payroll": {
+    "description": "Payroll and salary information.",
+
+    "salary_date": "Last working day of month",
+
+    "tax_policy": "Tax is calculated based on income slab."
+  },
+
+  "job_creation": {
+    "description": "Job requisition and hiring workflow.",
+
+    "steps": [
+      "Create job requisition",
+      "Submit for approval"
+    ]
+  },
+
+  "workforce": {
+
+    "description": "Workforce management operations.",
+
+    "update_employee_steps": [
+      "Go to employee portal",
+      "Edit profile details",
+      "Submit changes"
+    ],
+
+    "management": "Workforce management includes tracking employee data, attendance, and performance."
   }
+}
