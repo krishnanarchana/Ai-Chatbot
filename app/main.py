@@ -10,7 +10,6 @@ from fastapi.responses import HTMLResponse
 
 app = FastAPI()
 
-# Load data
 with open("../data/data.json") as f:
     DATA = json.load(f)
 

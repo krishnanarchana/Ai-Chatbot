@@ -6,13 +6,11 @@ A FastAPI-based AI chatbot for HR queries with memory, LLaMA integration, and a 
 
 ## ⚙️ Setup Instructions
 
-Follow these steps to run the AI HR Chatbot locally.
+Follow these steps to run the AI HR Chatbot locally. 
 
----
+If you want to follow step by step instructions you can see the detailed instructions below. 
 
-## ⚙️ Setup Instructions
-
-Follow these steps to run the AI HR Chatbot locally.
+Alternatively, if you want to bootstrap the entire system after cloning the repository you can use Makefile in the following way.
 
 ---
 
@@ -92,33 +90,7 @@ http://127.0.0.1:8000/
 
 ---
 
-## 📦 requirements.txt
-
-```bash
-# FastAPI backend
-fastapi
-uvicorn
-
-# HTTP requests for Ollama API
-requests
-
-# RAG / Embeddings
-sentence-transformers
-transformers
-
-# Vector similarity search
-faiss-cpu
-
-# ML dependencies
-torch
-numpy
-scikit-learn
-pillow
-```
-
----
-
-## ✅ Project Ready
+## Project Functionality
 
 The system is now ready for:
 
